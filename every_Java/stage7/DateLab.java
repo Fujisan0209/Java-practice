@@ -36,7 +36,7 @@ public class DateLab {
 
         List<Expense> result = new ArrayList<>();
         Scanner sc = new Scanner(text);
-        while(sc.hasNext()) {
+        while(sc.hasNextLine()) {
             String s = sc.nextLine().strip();
             if(s.isBlank()) { continue; }
             String[] parts = s.split(" ");
