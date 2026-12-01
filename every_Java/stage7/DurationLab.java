@@ -17,7 +17,7 @@ public class DurationLab {
     static long shiftMinutes(LocalDateTime start, LocalDateTime end) {
         if(start == null) throw new IllegalArgumentException("start must not be null");
         if(end == null) throw new IllegalArgumentException("end must not be null");
-        if(end.isBefore(start)) throw new IllegalArgumentException("start > today");
+        if(end.isBefore(start)) throw new IllegalArgumentException("end before start");
 
         Duration d = Duration.between(start, end);
         return d.toMinutes();
