@@ -4,7 +4,7 @@ import java.util.*;
 
 class VirtualLabTest {
     @Test
-    void runAllVirtual_slowFirst_keepsGiveOrder() throws Exception {
+    void runAllVirtual_slowFirst_keepsGivenOrder() throws Exception {
         assertEquals(List.of("late done", "early done"), VirtualLab.runAllVirtual(List.of(new VirtualLab.Job("late", 200), new VirtualLab.Job("early", 10))));
     }
 }
