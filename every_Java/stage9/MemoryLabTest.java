@@ -9,5 +9,4 @@ class MemoryLabTest {
         list.add("a"); list.add("b"); list.add("c");
         assertEquals(List.of("b", "c"), list.items());
     }
-
 }
