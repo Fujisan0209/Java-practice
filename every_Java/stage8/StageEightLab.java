@@ -5,6 +5,12 @@ public class StageEightLab {
     
     record Expense(String name, String category, int amount) {}
 
+    // listのnullチェック
+    static void checkNullList(List<?> list) {
+        if(list == null) throw new IllegalArgumentException("list must not be null");
+        if(list.stream().anyMatch(Objects::isNull)) throw new IllegalArgumentException("list contains null");
+    }
+
     // 項目別の合計表
     static class Tally {
         private final Map<String, Integer> totals = new TreeMap<>();
@@ -29,10 +35,7 @@ public class StageEightLab {
 
     // list を threads 個のかたまりに分け、かたまりごとに Thread を1本立てて、1つの Tally に集計する
     static Tally tallyWithThreads(List<Expense> list, int threads) throws InterruptedException {
-        if(list == null) throw new IllegalArgumentException("list must not be null");
-        for(Expense e : list) {
-            if(e == null) throw new IllegalArgumentException("e must not be null");
-        }
+        checkNullList(list);
         if(threads <= 0) throw new IllegalArgumentException("threads must be positive");
 
         Tally t = new Tally();
@@ -59,10 +62,7 @@ public class StageEightLab {
 
     // 仮想スレッドに1件ずつ「金額を返す仕事」を出し、全部の合計を返す
     static int totalWithVirtual(List<Expense> list) throws InterruptedException, ExecutionException {
-        if(list == null) throw new IllegalArgumentException("list must not be null");
-        for(Expense e : list) {
-            if(e == null) throw new IllegalArgumentException("e must not be null");
-        }
+        checkNullList(list);
 
         try(ExecutorService ex = Executors.newVirtualThreadPerTaskExecutor()) {
             List<Future<Integer>> futures = new LinkedList<>();
@@ -81,10 +81,7 @@ public class StageEightLab {
 
     // 合計の計算を別スレッドに任せ、「"total=" + 合計 + "yen"」という文字が後で届く約束（CompletableFuture）を返す
     static CompletableFuture<String> reportAsync(List<Expense> list) {
-        if(list == null) throw new IllegalArgumentException("list must not be null");
-        for(Expense e : list) {
-            if(e == null) throw new IllegalArgumentException("e must not be null");
-        }
+        checkNullList(list);
 
         return CompletableFuture
             .supplyAsync(() -> {
