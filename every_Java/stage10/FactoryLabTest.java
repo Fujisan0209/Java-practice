@@ -5,6 +5,6 @@ import java.util.*;
 class FactoryLabTest {
     @Test
     void createAll_lowerCaseWithSpaces_keepsOrder() {
-        assertEquals(List.of("D", "C", "T"), FactoryLab.codesOf(FactoryLab.StrategyFactory.createAll("d , c,T")));
+        assertEquals(List.of("D", "C", "T"), FactoryLab.codesOf(FactoryLab.StrategyFactory.createAll(" d , c,T")));
     }
 }
