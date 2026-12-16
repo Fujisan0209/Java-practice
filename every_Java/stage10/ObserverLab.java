@@ -52,6 +52,7 @@ public class ObserverLab {
         }
     }
 
+    // 入れ子クラス。聞く側
     static class BudgetAlert implements ExpenseListener {
         private final int limit;
         private int spent = 0;
